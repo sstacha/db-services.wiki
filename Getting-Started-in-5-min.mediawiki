@@ -1,0 +1,44 @@
+#summary Getting started in 5 minutes
+
+= Introduction =
+
+This guide will walk you through the steps necessary for getting started using the dbServices application.
+
+= Prerequisites =
+
+This guide assumes you already have Apache Tomcat application server up and running.  Good instruction can be found on the apache site for setting up and configuring Tomcat.  It is recommended to use the latest version available.
+ 
+= Tutorial =
+
+  # Download the latest version of {{{ds-<version>.war}}}
+  # re-name to ds.war
+  # copy to the {{{<tomcat-install-dir>/webapps/}}}  directory
+  # if not started, start tomcat
+    * review the log file at {{{<tomcat-install-dir>/logs/catalina.out}}}
+    * barring any permission issues you should see a message in the log stating the data services listener is up
+  # open a bowser (tested with chrome) to http://localhost:8080/ds/console
+  # click the add configuration button
+  # add the following for the configuration dialog fields and save
+    * path: /todo
+    * query sql: select {{{*}}} from todo
+    * insert sql: insert into todo (item, completed) values (?, ?)
+    * update sql: update todo set item=?, completed=? where item=?
+    * delete sql: delete from todo where item=?
+    * keywords: test, product:todo
+  # you should see an alert stating the configuration was saved and 1 record was updated in the database
+  # click the todo configuration you just created
+  # click test
+  # it is defaulted to query; click Test again
+  # the program noticed there isn't a table and asks if you want to create one.  click build table.
+  # the program interrogated the update statement and tried to guess the fields you want which are ok for tesing purposes.  Change the size of the completed field to 1 character and click out of the field.  Notice that editing the fields just updates the sql below when you leave one of the Type fields.  The sql generated is what is actually executed.  You can opt to simply type your own sql and submit if you like.  click Add Table
+  # you should see an alert indicating the table was created.  The dialag remains in case you would like to create constraints and such, however, we are good for this tutorial.  Click Cancel to close the dialog.
+  # click Test again.  This time we should see an empty result set returned as we have no values yet.
+  # change the Action drop-down to insert
+    * put 'test1' in the param0 field and click Test
+    * you should see a results dialog saying update count: 1
+  # change the Action drop-down back to query and click test
+    * you should now see your result you just added
+  # open a new tab in your browser and go to http://localhost:8080/ds/todo
+    * you should see the same result ready to be called from your ajax page no coding needed.
+
+You might be interested in walking through the [Consume_with_Ajax_5min] next.
